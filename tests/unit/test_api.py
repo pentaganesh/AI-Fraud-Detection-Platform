@@ -13,7 +13,7 @@ def test_root_endpoint() -> None:
 
 
 def test_health_endpoint() -> None:
-    response = client.get("/health")
+    response = client.get("/api/v1/health")
 
     assert response.status_code == 200
     assert response.json() == {
@@ -25,7 +25,7 @@ def test_health_endpoint() -> None:
 
 def test_screen_high_risk_transaction() -> None:
     response = client.post(
-        "/screen",
+        "/api/v1/screen",
         json={
             "transaction_id": "TXN-1001",
             "amount": 7500,
@@ -48,7 +48,7 @@ def test_screen_high_risk_transaction() -> None:
 
 def test_screen_low_risk_transaction() -> None:
     response = client.post(
-        "/screen",
+        "/api/v1/screen",
         json={
             "transaction_id": "TXN-1002",
             "amount": 100,
@@ -68,7 +68,7 @@ def test_screen_low_risk_transaction() -> None:
 
 def test_screen_rejects_negative_amount() -> None:
     response = client.post(
-        "/screen",
+        "/api/v1/screen",
         json={
             "transaction_id": "TXN-1003",
             "amount": -50,
