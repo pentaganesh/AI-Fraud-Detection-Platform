@@ -40,8 +40,8 @@ def test_screen_high_risk_transaction() -> None:
         "risk_score": 0.9,
         "decision": "review",
         "reasons": [
-            "High transaction amount",
-            "International transaction",
+            "high_amount",
+            "international_transaction",
         ],
     }
 
